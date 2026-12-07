@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'campus_app.dart';
 import 'core/bootstrap.dart';
 import 'core/theme.dart';
+import 'features/campus/presentation/campus_widgets.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
@@ -65,20 +66,23 @@ class _LaunchCampusState extends State<LaunchCampus> {
                       final s = AppLocalizations.of(context)!;
                       return Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(s.loadError, textAlign: TextAlign.center),
-                            TextButton(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 420),
+                          child: MessageCard(
+                            icon: Icons.cloud_off_rounded,
+                            error: true,
+                            message: s.loadError,
+                            action: FilledButton.icon(
                               onPressed: () {
                                 final retry = _open();
                                 setState(() {
                                   _startup = retry;
                                 });
                               },
-                              child: Text(s.retry),
+                              icon: const Icon(Icons.refresh_rounded),
+                              label: Text(s.retry),
                             ),
-                          ],
+                          ),
                         ),
                       );
                     },

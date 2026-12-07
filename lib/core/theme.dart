@@ -1,96 +1,141 @@
 import 'package:flutter/material.dart';
 
 /// Brand colors shared by the light and dark themes.
-abstract final class WifiBrand {
-  static const seed = Color(0xff2563eb);
-  static const blue = Color(0xff2563eb);
-  static const cyan = Color(0xff06b6d4);
-  static const deepBlue = Color(0xff1e3a8a);
-  static const deepTeal = Color(0xff155e75);
+///
+/// Indigo carries navigation and selection, emerald always means
+/// "step-free", and amber always means "entrance with steps", so the access
+/// meaning of a color never changes between screens.
+abstract final class CampusBrand {
+  static const seed = Color(0xff4f46e5);
+  static const indigo = Color(0xff4f46e5);
+  static const violet = Color(0xff7c3aed);
+  static const emerald = Color(0xff059669);
+  static const amber = Color(0xffd97706);
+  static const nightIndigo = Color(0xff312e81);
+  static const nightViolet = Color(0xff4c1d95);
 
-  /// The brand gradient used by the logo and the hero banner.
+  /// The brand gradient used by the hero banner and the selected building.
   static const gradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [blue, cyan],
+    colors: [indigo, violet],
   );
 }
 
 /// Semantic colors that Material's [ColorScheme] does not cover.
 @immutable
-class WifiPalette extends ThemeExtension<WifiPalette> {
-  const WifiPalette({
-    required this.success,
-    required this.successContainer,
-    required this.danger,
-    required this.dangerContainer,
+class CampusPalette extends ThemeExtension<CampusPalette> {
+  const CampusPalette({
+    required this.stepFree,
+    required this.stepFreeContainer,
+    required this.onStepFreeContainer,
+    required this.stepped,
+    required this.steppedContainer,
+    required this.onSteppedContainer,
+    required this.favorite,
     required this.heroGradient,
     required this.onHero,
+    required this.mapGround,
+    required this.mapGrid,
+    required this.mapBuilding,
   });
 
-  final Color success;
-  final Color successContainer;
-  final Color danger;
-  final Color dangerContainer;
+  final Color stepFree;
+  final Color stepFreeContainer;
+  final Color onStepFreeContainer;
+  final Color stepped;
+  final Color steppedContainer;
+  final Color onSteppedContainer;
+  final Color favorite;
   final Gradient heroGradient;
   final Color onHero;
+  final Color mapGround;
+  final Color mapGrid;
+  final Color mapBuilding;
 
-  static const light = WifiPalette(
-    success: Color(0xff15803d),
-    successContainer: Color(0xffdcfce7),
-    danger: Color(0xffb91c1c),
-    dangerContainer: Color(0xfffee2e2),
-    heroGradient: WifiBrand.gradient,
+  static const light = CampusPalette(
+    stepFree: CampusBrand.emerald,
+    stepFreeContainer: Color(0xffd1fae5),
+    onStepFreeContainer: Color(0xff064e3b),
+    stepped: CampusBrand.amber,
+    steppedContainer: Color(0xfffef3c7),
+    onSteppedContainer: Color(0xff78350f),
+    favorite: Color(0xfff59e0b),
+    heroGradient: CampusBrand.gradient,
     onHero: Colors.white,
+    mapGround: Color(0xffeef0fb),
+    mapGrid: Color(0xffdcdff3),
+    mapBuilding: Colors.white,
   );
 
-  static const dark = WifiPalette(
-    success: Color(0xff4ade80),
-    successContainer: Color(0xff12301f),
-    danger: Color(0xfff87171),
-    dangerContainer: Color(0xff3b1517),
+  static const dark = CampusPalette(
+    stepFree: Color(0xff34d399),
+    stepFreeContainer: Color(0xff0f3328),
+    onStepFreeContainer: Color(0xffa7f3d0),
+    stepped: Color(0xfffbbf24),
+    steppedContainer: Color(0xff3a2a0b),
+    onSteppedContainer: Color(0xfffde68a),
+    favorite: Color(0xfffbbf24),
     heroGradient: LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: [WifiBrand.deepBlue, WifiBrand.deepTeal],
+      colors: [CampusBrand.nightIndigo, CampusBrand.nightViolet],
     ),
     onHero: Colors.white,
+    mapGround: Color(0xff12142a),
+    mapGrid: Color(0xff1f2340),
+    mapBuilding: Color(0xff23284a),
   );
 
-  static WifiPalette of(BuildContext context) =>
-      Theme.of(context).extension<WifiPalette>() ?? light;
+  static CampusPalette of(BuildContext context) =>
+      Theme.of(context).extension<CampusPalette>() ?? light;
 
   @override
-  WifiPalette copyWith({
-    Color? success,
-    Color? successContainer,
-    Color? danger,
-    Color? dangerContainer,
+  CampusPalette copyWith({
+    Color? stepFree,
+    Color? stepFreeContainer,
+    Color? onStepFreeContainer,
+    Color? stepped,
+    Color? steppedContainer,
+    Color? onSteppedContainer,
+    Color? favorite,
     Gradient? heroGradient,
     Color? onHero,
-  }) => WifiPalette(
-    success: success ?? this.success,
-    successContainer: successContainer ?? this.successContainer,
-    danger: danger ?? this.danger,
-    dangerContainer: dangerContainer ?? this.dangerContainer,
+    Color? mapGround,
+    Color? mapGrid,
+    Color? mapBuilding,
+  }) => CampusPalette(
+    stepFree: stepFree ?? this.stepFree,
+    stepFreeContainer: stepFreeContainer ?? this.stepFreeContainer,
+    onStepFreeContainer: onStepFreeContainer ?? this.onStepFreeContainer,
+    stepped: stepped ?? this.stepped,
+    steppedContainer: steppedContainer ?? this.steppedContainer,
+    onSteppedContainer: onSteppedContainer ?? this.onSteppedContainer,
+    favorite: favorite ?? this.favorite,
     heroGradient: heroGradient ?? this.heroGradient,
     onHero: onHero ?? this.onHero,
+    mapGround: mapGround ?? this.mapGround,
+    mapGrid: mapGrid ?? this.mapGrid,
+    mapBuilding: mapBuilding ?? this.mapBuilding,
   );
 
   @override
-  WifiPalette lerp(WifiPalette? other, double t) {
+  CampusPalette lerp(CampusPalette? other, double t) {
     if (other == null) return this;
-    return WifiPalette(
-      success: Color.lerp(success, other.success, t)!,
-      successContainer: Color.lerp(
-        successContainer,
-        other.successContainer,
-        t,
-      )!,
-      danger: Color.lerp(danger, other.danger, t)!,
-      dangerContainer: Color.lerp(dangerContainer, other.dangerContainer, t)!,
+    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
+    return CampusPalette(
+      stepFree: mix(stepFree, other.stepFree),
+      stepFreeContainer: mix(stepFreeContainer, other.stepFreeContainer),
+      onStepFreeContainer: mix(onStepFreeContainer, other.onStepFreeContainer),
+      stepped: mix(stepped, other.stepped),
+      steppedContainer: mix(steppedContainer, other.steppedContainer),
+      onSteppedContainer: mix(onSteppedContainer, other.onSteppedContainer),
+      favorite: mix(favorite, other.favorite),
       heroGradient: Gradient.lerp(heroGradient, other.heroGradient, t)!,
-      onHero: Color.lerp(onHero, other.onHero, t)!,
+      onHero: mix(onHero, other.onHero),
+      mapGround: mix(mapGround, other.mapGround),
+      mapGrid: mix(mapGrid, other.mapGrid),
+      mapBuilding: mix(mapBuilding, other.mapBuilding),
     );
   }
 }
@@ -99,37 +144,44 @@ ThemeData campusTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final base = ColorScheme.fromSeed(
     brightness: brightness,
-    seedColor: WifiBrand.seed,
+    seedColor: CampusBrand.seed,
     dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
   );
   final colorScheme = base.copyWith(
-    primary: dark ? const Color(0xff93c5fd) : WifiBrand.blue,
-    onPrimary: dark ? const Color(0xff0b1f4d) : Colors.white,
-    primaryContainer: dark ? const Color(0xff1e335f) : const Color(0xffdbeafe),
+    primary: dark ? const Color(0xffa5b4fc) : CampusBrand.indigo,
+    onPrimary: dark ? const Color(0xff1e1b4b) : Colors.white,
+    primaryContainer: dark ? const Color(0xff2a2a63) : const Color(0xffe0e7ff),
     onPrimaryContainer: dark
-        ? const Color(0xffdbeafe)
-        : const Color(0xff172554),
-    secondary: dark ? const Color(0xff67e8f9) : const Color(0xff0e7490),
+        ? const Color(0xffe0e7ff)
+        : const Color(0xff1e1b4b),
+    secondary: dark ? const Color(0xffc4b5fd) : CampusBrand.violet,
+    onSecondary: dark ? const Color(0xff2e1065) : Colors.white,
     secondaryContainer: dark
-        ? const Color(0xff123a46)
-        : const Color(0xffcffafe),
+        ? const Color(0xff33265e)
+        : const Color(0xffede9fe),
     onSecondaryContainer: dark
-        ? const Color(0xffcffafe)
-        : const Color(0xff083344),
-    surface: dark ? const Color(0xff0a0f1c) : const Color(0xfff5f7fb),
-    onSurface: dark ? const Color(0xffe5e9f3) : const Color(0xff0f172a),
-    onSurfaceVariant: dark ? const Color(0xff97a3ba) : const Color(0xff556072),
-    surfaceContainerLowest: dark ? const Color(0xff070b15) : Colors.white,
-    surfaceContainerLow: dark ? const Color(0xff111827) : Colors.white,
-    surfaceContainer: dark ? const Color(0xff161e2f) : const Color(0xffeef2f8),
+        ? const Color(0xffede9fe)
+        : const Color(0xff2e1065),
+    tertiary: dark ? const Color(0xff34d399) : CampusBrand.emerald,
+    onTertiary: dark ? const Color(0xff022c22) : Colors.white,
+    tertiaryContainer: dark ? const Color(0xff0f3328) : const Color(0xffd1fae5),
+    onTertiaryContainer: dark
+        ? const Color(0xffa7f3d0)
+        : const Color(0xff064e3b),
+    surface: dark ? const Color(0xff0b0c1a) : const Color(0xfff6f6fc),
+    onSurface: dark ? const Color(0xffe6e7f5) : const Color(0xff15162e),
+    onSurfaceVariant: dark ? const Color(0xff9ea1c2) : const Color(0xff595c7a),
+    surfaceContainerLowest: dark ? const Color(0xff07080f) : Colors.white,
+    surfaceContainerLow: dark ? const Color(0xff13142a) : Colors.white,
+    surfaceContainer: dark ? const Color(0xff181a33) : const Color(0xffeeeff9),
     surfaceContainerHigh: dark
-        ? const Color(0xff1c2538)
-        : const Color(0xffe7ecf4),
+        ? const Color(0xff1f213d)
+        : const Color(0xffe7e8f5),
     surfaceContainerHighest: dark
-        ? const Color(0xff243046)
-        : const Color(0xffe0e6f0),
-    outline: dark ? const Color(0xff46526a) : const Color(0xffc3cad7),
-    outlineVariant: dark ? const Color(0xff233047) : const Color(0xffe2e7f0),
+        ? const Color(0xff282b4a)
+        : const Color(0xffe0e1f0),
+    outline: dark ? const Color(0xff4b4f74) : const Color(0xffc5c7dc),
+    outlineVariant: dark ? const Color(0xff262946) : const Color(0xffe3e4f1),
   );
 
   final radius = BorderRadius.circular(16);
@@ -165,7 +217,7 @@ ThemeData campusTheme(Brightness brightness) {
   final buttonShape = RoundedRectangleBorder(borderRadius: radius);
   final inverseSurface = dark
       ? colorScheme.surfaceContainerHighest
-      : const Color(0xff1c2433);
+      : const Color(0xff1f2040);
 
   return ThemeData(
     useMaterial3: true,
@@ -173,7 +225,7 @@ ThemeData campusTheme(Brightness brightness) {
     colorScheme: colorScheme,
     textTheme: textTheme,
     scaffoldBackgroundColor: colorScheme.surface,
-    extensions: [dark ? WifiPalette.dark : WifiPalette.light],
+    extensions: [dark ? CampusPalette.dark : CampusPalette.light],
     splashFactory: InkSparkle.splashFactory,
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: {TargetPlatform.android: FadeForwardsPageTransitionsBuilder()},
@@ -202,9 +254,7 @@ ThemeData campusTheme(Brightness brightness) {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: dark
-          ? colorScheme.surfaceContainerHigh
-          : colorScheme.surfaceContainer.withValues(alpha: 0.6),
+      fillColor: colorScheme.surfaceContainerLow,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
       prefixIconColor: colorScheme.onSurfaceVariant,
       suffixIconColor: colorScheme.onSurfaceVariant,
@@ -220,20 +270,6 @@ ThemeData campusTheme(Brightness brightness) {
       focusedBorder: OutlineInputBorder(
         borderRadius: radius,
         borderSide: BorderSide(color: colorScheme.primary, width: 2),
-      ),
-      errorBorder: OutlineInputBorder(
-        borderRadius: radius,
-        borderSide: BorderSide(color: colorScheme.error),
-      ),
-      focusedErrorBorder: OutlineInputBorder(
-        borderRadius: radius,
-        borderSide: BorderSide(color: colorScheme.error, width: 2),
-      ),
-      disabledBorder: OutlineInputBorder(
-        borderRadius: radius,
-        borderSide: BorderSide(
-          color: colorScheme.outlineVariant.withValues(alpha: 0.5),
-        ),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -260,27 +296,31 @@ ThemeData campusTheme(Brightness brightness) {
         textStyle: textTheme.labelLarge,
       ),
     ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        textStyle: textTheme.labelLarge,
+        backgroundColor: colorScheme.surfaceContainerLow,
+        selectedBackgroundColor: colorScheme.primary,
+        selectedForegroundColor: colorScheme.onPrimary,
+        side: BorderSide(color: colorScheme.outlineVariant),
+        shape: RoundedRectangleBorder(borderRadius: radius),
+      ),
+    ),
     chipTheme: ChipThemeData(
       showCheckmark: false,
       labelStyle: textTheme.labelLarge?.copyWith(fontSize: 14),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
       side: BorderSide(color: colorScheme.outlineVariant),
-      backgroundColor: colorScheme.surfaceContainer,
-      selectedColor: colorScheme.primary,
-      secondarySelectedColor: colorScheme.primary,
+      backgroundColor: colorScheme.surfaceContainerLow,
+      selectedColor: colorScheme.secondaryContainer,
+      secondarySelectedColor: colorScheme.secondaryContainer,
       secondaryLabelStyle: textTheme.labelLarge?.copyWith(
         fontSize: 14,
-        color: colorScheme.onPrimary,
+        color: colorScheme.onSecondaryContainer,
       ),
       iconTheme: IconThemeData(size: 18, color: colorScheme.onSurfaceVariant),
       shape: const StadiumBorder(),
-    ),
-    switchTheme: SwitchThemeData(
-      thumbIcon: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected)
-            ? const Icon(Icons.check_rounded)
-            : null,
-      ),
     ),
     listTileTheme: ListTileThemeData(
       shape: RoundedRectangleBorder(borderRadius: radius),
@@ -288,12 +328,6 @@ ThemeData campusTheme(Brightness brightness) {
       titleTextStyle: textTheme.titleSmall?.copyWith(
         color: colorScheme.onSurface,
       ),
-    ),
-    dialogTheme: DialogThemeData(
-      backgroundColor: colorScheme.surfaceContainerLow,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      titleTextStyle: textTheme.titleLarge,
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: colorScheme.primary,

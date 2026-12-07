@@ -6,9 +6,21 @@ Find which campus entrances have step-free access and which buildings list a lif
 
 ## Screenshots
 
-| Offline schematic map | Entrance details |
-| --- | --- |
-| <img src="docs/screenshots/campus-map.png" alt="Schematic map of four demo buildings with the Library and its entrances selected" width="300"> | <img src="docs/screenshots/campus-entrances.png" alt="Library details listing a ramp, an indoor lift, and a second entrance with steps" width="300"> |
+### English
+
+| Map | Building list | Building details | Settings |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/campus-map.png" alt="Light English schematic campus map with a step-free building selected" width="200"> | <img src="docs/screenshots/building-list.png" alt="Light English building list with step-free badges" width="200"> | <img src="docs/screenshots/campus-entrances.png" alt="Light English Library details with a step-free ramp entrance and a stepped entrance" width="200"> | <img src="docs/screenshots/settings.png" alt="Light English Settings with appearance and language controls" width="200"> |
+| <img src="docs/screenshots/campus-map-dark.png" alt="Dark English schematic campus map with a step-free building selected" width="200"> | <img src="docs/screenshots/building-list-dark.png" alt="Dark English building list with step-free badges" width="200"> | <img src="docs/screenshots/campus-entrances-dark.png" alt="Dark English Library details with a step-free ramp entrance and a stepped entrance" width="200"> | <img src="docs/screenshots/settings-dark.png" alt="Dark English Settings with appearance and language controls" width="200"> |
+
+### Türkçe
+
+| Map | Building list | Building details | Settings |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/campus-map-tr.png" alt="Light Turkish schematic campus map with a step-free building selected" width="200"> | <img src="docs/screenshots/building-list-tr.png" alt="Light Turkish building list with step-free badges" width="200"> | <img src="docs/screenshots/campus-entrances-tr.png" alt="Light Turkish Library details with a step-free ramp entrance and a stepped entrance" width="200"> | <img src="docs/screenshots/settings-tr.png" alt="Light Turkish Settings with appearance and language controls" width="200"> |
+| <img src="docs/screenshots/campus-map-tr-dark.png" alt="Dark Turkish schematic campus map with a step-free building selected" width="200"> | <img src="docs/screenshots/building-list-tr-dark.png" alt="Dark Turkish building list with step-free badges" width="200"> | <img src="docs/screenshots/campus-entrances-tr-dark.png" alt="Dark Turkish Library details with a step-free ramp entrance and a stepped entrance" width="200"> | <img src="docs/screenshots/settings-tr-dark.png" alt="Dark Turkish Settings with appearance and language controls" width="200"> |
+
+The screenshots are rendered at 390 × 844 logical pixels with the bundled demo campus and one saved favorite.
 
 ## Features
 
@@ -16,7 +28,26 @@ Find which campus entrances have step-free access and which buildings list a lif
 - Search English and Turkish building names, and combine the step-free and Favorites filters.
 - See named entrances, ramp and lift information, and the location of the selected building's entrances.
 - Save favorite buildings on the device.
+- See the number of buildings, step-free entrances, and saved favorites at the top of the guide.
 - Switch between English and Türkçe and between Light, Dark, and System appearance.
+
+## Design and theming
+
+The interface uses Material 3 with a custom light and dark theme in `lib/core/theme.dart`. Both themes follow the system setting by default and can be fixed to Light or Dark in Settings.
+
+| Role | Light | Dark | Used for |
+| --- | --- | --- | --- |
+| Primary (indigo) | `#4F46E5` | `#A5B4FC` | Navigation, selection, the selected building on the map |
+| Secondary (violet) | `#7C3AED` | `#C4B5FD` | Gradient accent and selected filter chips |
+| Step-free (emerald) | `#059669` | `#34D399` | Step-free entrances, badges, and map markers |
+| Steps (amber) | `#D97706` | `#FBBF24` | Entrances with steps and their map markers |
+| Surface | `#F6F6FC` | `#0B0C1A` | Page background |
+
+- **One meaning per color.** Emerald always means step-free and amber always means steps, on the map, in the list badges, and on the entrance cards. The map also uses shape (circle or square), so the meaning does not rely on color alone.
+- **`CampusPalette` theme extension.** Access colors, the hero gradient, and the map ground and grid colors live in a `ThemeExtension`, so every widget reads them from the theme and they animate between light and dark.
+- **Shared components.** `HeroBanner`, `HeroStat`, `StatCard`, `IconTile`, `SectionHeader`, `MessageCard`, and `ErrorNotice` in `campus_widgets.dart` keep the guide, details, and settings screens consistent.
+- **Shapes and type.** Cards use 24 px corners with a hairline outline instead of elevation, buttons and inputs use 16 px corners, and headings use heavier Roboto weights.
+- **Accessibility.** The map keeps its semantic labels and the text list alternative. Figures in the summary cards are merged into single screen-reader nodes, and the entrance and favorite errors are announced as live regions.
 
 ## Technology choices
 

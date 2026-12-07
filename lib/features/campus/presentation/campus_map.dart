@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../core/theme.dart';
 import '../domain/campus.dart';
 import 'campus_widgets.dart';
 
@@ -21,6 +22,7 @@ class CampusMap extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final palette = CampusPalette.of(context);
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -38,7 +40,7 @@ class CampusMap extends StatelessWidget {
             ];
             final projection = _Projection(coordinates, size);
             return ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(18),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -48,6 +50,7 @@ class CampusMap extends StatelessWidget {
                       selected,
                       projection,
                       colors,
+                      palette,
                       visibleCodes,
                     ),
                   ),
@@ -76,6 +79,7 @@ class CampusMap extends StatelessWidget {
         (building.footprint.length - 1).toDouble();
     final chosen = selected.code == building.code;
     final colors = Theme.of(context).colorScheme;
+    final palette = CampusPalette.of(context);
     final label = building.name(context.language);
     return Positioned(
       left: center.dx - 30,
@@ -98,7 +102,8 @@ class CampusMap extends StatelessWidget {
                   building.abbreviation,
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
-                    color: chosen ? colors.onPrimary : colors.onSurface,
+                    letterSpacing: 0.6,
+                    color: chosen ? palette.onHero : colors.onSurface,
                   ),
                 ),
               ),
@@ -145,61 +150,85 @@ class _MapPainter extends CustomPainter {
     this.selected,
     this.projection,
     this.colors,
+    this.palette,
     this.visibleCodes,
   );
   final List<CampusBuilding> buildings;
   final CampusBuilding selected;
   final _Projection projection;
   final ColorScheme colors;
+  final CampusPalette palette;
   final Set<String> visibleCodes;
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawPaint(Paint()..color = colors.surfaceContainer);
-    final grid = Paint()..color = colors.outlineVariant.withValues(alpha: 0.4);
-    for (var x = 20.0; x < size.width; x += 25) {
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
+    canvas.drawPaint(Paint()..color = palette.mapGround);
+    final dot = Paint()..color = palette.mapGrid;
+    for (var x = 12.0; x < size.width; x += 22) {
+      for (var y = 12.0; y < size.height; y += 22) {
+        canvas.drawCircle(Offset(x, y), 1.4, dot);
+      }
     }
-    for (var y = 20.0; y < size.height; y += 25) {
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
-    }
-    for (final item in buildings) {
+    final shapes = [
+      for (final item in buildings)
+        (
+          item,
+          Path()
+            ..addPolygon(item.footprint.map(projection.project).toList(), true),
+        ),
+    ];
+    for (final (item, shape) in shapes) {
       final chosen = item.code == selected.code;
       final active = visibleCodes.contains(item.code);
-      final points = item.footprint.map(projection.project).toList();
-      final shape = Path()..addPolygon(points, true);
+      final bounds = shape.getBounds();
+      canvas.drawShadow(
+        shape,
+        chosen ? colors.primary : Colors.black,
+        chosen ? 8 : (active ? 3 : 0),
+        false,
+      );
+      final fill = Paint();
+      if (chosen) {
+        fill.shader = palette.heroGradient.createShader(bounds);
+      } else {
+        fill.color = active
+            ? palette.mapBuilding
+            : palette.mapBuilding.withValues(alpha: 0.45);
+      }
+      canvas.drawPath(shape, fill);
       canvas.drawPath(
         shape,
         Paint()
           ..color = chosen
               ? colors.primary
               : active
-              ? colors.surface
-              : colors.surfaceContainerHigh,
-      );
-      canvas.drawPath(
-        shape,
-        Paint()
-          ..color = active ? colors.outline : colors.outlineVariant
+              ? colors.outline
+              : colors.outlineVariant
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.4,
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = chosen ? 2 : 1.2,
       );
     }
     for (final entrance in selected.entrances) {
       final center = projection.project(entrance.point);
-      final fill = Paint()
-        ..color = entrance.stepFree ? colors.tertiary : colors.outline;
+      final ring = Paint()..color = palette.mapBuilding;
       if (entrance.stepFree) {
-        canvas.drawCircle(center, 7, Paint()..color = colors.surface);
-        canvas.drawCircle(center, 5, fill);
+        canvas.drawCircle(center, 9, ring);
+        canvas.drawCircle(center, 6.5, Paint()..color = palette.stepFree);
       } else {
-        canvas.drawRect(
-          Rect.fromCenter(center: center, width: 13, height: 13),
-          Paint()..color = colors.surface,
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(center: center, width: 17, height: 17),
+            const Radius.circular(5),
+          ),
+          ring,
         );
-        canvas.drawRect(
-          Rect.fromCenter(center: center, width: 9, height: 9),
-          fill,
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(center: center, width: 12, height: 12),
+            const Radius.circular(3),
+          ),
+          Paint()..color = palette.stepped,
         );
       }
     }
@@ -211,5 +240,6 @@ class _MapPainter extends CustomPainter {
       oldDelegate.selected != selected ||
       oldDelegate.visibleCodes != visibleCodes ||
       oldDelegate.colors != colors ||
+      oldDelegate.palette != palette ||
       oldDelegate.projection.size != projection.size;
 }

@@ -43,5 +43,10 @@
   "dark": "Dark",
   "english": "English",
   "turkish": "Türkçe",
-  "prefsError": "The preference could not be saved."
+  "prefsError": "The preference could not be saved.",
+  "statBuildings": "Buildings",
+  "statStepFree": "Step-free",
+  "statStepped": "With steps",
+  "statSaved": "Saved",
+  "about": "About"
 }

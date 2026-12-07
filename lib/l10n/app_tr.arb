@@ -36,5 +36,10 @@
   "dark": "Koyu",
   "english": "English",
   "turkish": "Türkçe",
-  "prefsError": "Tercih kaydedilemedi."
+  "prefsError": "Tercih kaydedilemedi.",
+  "statBuildings": "Bina",
+  "statStepFree": "Basamaksız",
+  "statStepped": "Basamaklı",
+  "statSaved": "Kayıtlı",
+  "about": "Hakkında"
 }

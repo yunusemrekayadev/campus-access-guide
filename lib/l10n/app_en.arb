@@ -1,0 +1,47 @@
+{
+  "@@locale": "en",
+  "appTitle": "Campus Access Guide",
+  "campus": "Alder Campus",
+  "demo": "Fictional campus • demonstration data",
+  "intro": "Find a step-free way into a building.",
+  "settings": "Settings",
+  "map": "Map",
+  "list": "Building list",
+  "search": "Search buildings",
+  "details": "Building details",
+  "favorites": "Favorites",
+  "stepFreeOnly": "Step-free only",
+  "noMatches": "No matching buildings",
+  "clear": "Clear filters",
+  "entrances": "Entrances",
+  "stepFree": "Step-free entrance",
+  "stepped": "Entrance with steps",
+  "ramp": "Ramp",
+  "lift": "Lift inside",
+  "noneStepFree": "No step-free entrance listed",
+  "stepFreeCount": "{count, plural, =1{1 step-free entrance} other{{count} step-free entrances}}",
+  "@stepFreeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addFavorite": "Add favorite",
+  "removeFavorite": "Remove favorite",
+  "mapDescription": "Campus map. Use the building list to browse the same entrances.",
+  "locate": "Show on map",
+  "missing": "This building could not be found.",
+  "back": "Back to guide",
+  "loadError": "The campus guide could not be loaded.",
+  "writeError": "The favorite could not be saved.",
+  "retry": "Try again",
+  "theme": "Appearance",
+  "language": "Interface language",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "english": "English",
+  "turkish": "Türkçe",
+  "prefsError": "The preference could not be saved."
+}

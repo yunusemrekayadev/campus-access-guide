@@ -1,0 +1,142 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:2293373776373869844",
+      "lastPropertyId": "7:4408820092680922511",
+      "name": "BuildingRecord",
+      "properties": [
+        {
+          "id": "1:7761513103772173313",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:970638040577052305",
+          "name": "code",
+          "indexId": "1:4056332430482641646",
+          "type": 9,
+          "flags": 2080
+        },
+        {
+          "id": "3:164319210639356205",
+          "name": "nameEn",
+          "type": 9
+        },
+        {
+          "id": "4:1627539197036828425",
+          "name": "nameTr",
+          "type": 9
+        },
+        {
+          "id": "5:5685350643655062673",
+          "name": "abbreviation",
+          "type": 9
+        },
+        {
+          "id": "6:4166152839305963724",
+          "name": "footprint",
+          "type": 29
+        },
+        {
+          "id": "7:4408820092680922511",
+          "name": "favorite",
+          "type": 1
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:1526954224261062918",
+      "lastPropertyId": "2:2043908475948467553",
+      "name": "CatalogRevision",
+      "properties": [
+        {
+          "id": "1:7034347257167830471",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:2043908475948467553",
+          "name": "revision",
+          "type": 6
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "3:3922652854742545984",
+      "lastPropertyId": "9:5120806066786413924",
+      "name": "EntranceRecord",
+      "properties": [
+        {
+          "id": "1:2378340434049923327",
+          "name": "id",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:1145617230262968451",
+          "name": "code",
+          "indexId": "2:3243249793414101707",
+          "type": 9,
+          "flags": 2080
+        },
+        {
+          "id": "3:1802122098523306936",
+          "name": "nameEn",
+          "type": 9
+        },
+        {
+          "id": "4:1573511213249626738",
+          "name": "nameTr",
+          "type": 9
+        },
+        {
+          "id": "5:1269114770325843416",
+          "name": "access",
+          "type": 9
+        },
+        {
+          "id": "6:2302230337662062225",
+          "name": "lift",
+          "type": 1
+        },
+        {
+          "id": "7:4242126261018205125",
+          "name": "longitude",
+          "type": 8
+        },
+        {
+          "id": "8:5807205787708341899",
+          "name": "latitude",
+          "type": 8
+        },
+        {
+          "id": "9:5120806066786413924",
+          "name": "buildingId",
+          "indexId": "3:4538854995034480189",
+          "type": 11,
+          "flags": 520,
+          "relationTarget": "BuildingRecord"
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "3:3922652854742545984",
+  "lastIndexId": "3:4538854995034480189",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [],
+  "retiredRelationUids": [],
+  "version": 1
+}

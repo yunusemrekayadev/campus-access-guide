@@ -1,0 +1,268 @@
+{
+  "type": "FeatureCollection",
+  "revision": 1,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "library",
+      "properties": {
+        "kind": "building",
+        "en": "Library",
+        "tr": "Kütüphane",
+        "abbreviation": "LIB"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -25.00279,
+              0.00021999999999999998
+            ],
+            [
+              -25.00161,
+              0.00021999999999999998
+            ],
+            [
+              -25.00161,
+              0.00108
+            ],
+            [
+              -25.00279,
+              0.00108
+            ],
+            [
+              -25.00279,
+              0.00021999999999999998
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-door",
+      "properties": {
+        "kind": "entrance",
+        "building": "library",
+        "en": "South entrance",
+        "tr": "Güney girişi",
+        "access": "ramp",
+        "lift": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -25.0022,
+          0.00022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "north-steps",
+      "properties": {
+        "kind": "entrance",
+        "building": "library",
+        "en": "North entrance",
+        "tr": "Kuzey girişi",
+        "access": "steps",
+        "lift": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -25.0022,
+          0.00108
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "student-center",
+      "properties": {
+        "kind": "building",
+        "en": "Student Center",
+        "tr": "Öğrenci Merkezi",
+        "abbreviation": "SC"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -24.99864,
+              0.00039
+            ],
+            [
+              -24.99746,
+              0.00039
+            ],
+            [
+              -24.99746,
+              0.00125
+            ],
+            [
+              -24.99864,
+              0.00125
+            ],
+            [
+              -24.99864,
+              0.00039
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "west-door",
+      "properties": {
+        "kind": "entrance",
+        "building": "student-center",
+        "en": "West entrance",
+        "tr": "Batı girişi",
+        "access": "level",
+        "lift": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -24.99864,
+          0.00082
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "science",
+      "properties": {
+        "kind": "building",
+        "en": "Science Hall",
+        "tr": "Fen Binası",
+        "abbreviation": "SCI"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -25.00264,
+              -0.0012799999999999999
+            ],
+            [
+              -25.00146,
+              -0.0012799999999999999
+            ],
+            [
+              -25.00146,
+              -0.00041999999999999996
+            ],
+            [
+              -25.00264,
+              -0.00041999999999999996
+            ],
+            [
+              -25.00264,
+              -0.0012799999999999999
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "east-door",
+      "properties": {
+        "kind": "entrance",
+        "building": "science",
+        "en": "East entrance",
+        "tr": "Doğu girişi",
+        "access": "level",
+        "lift": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -25.00146,
+          -0.00085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "south-steps",
+      "properties": {
+        "kind": "entrance",
+        "building": "science",
+        "en": "South entrance",
+        "tr": "Güney girişi",
+        "access": "steps",
+        "lift": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -25.00205,
+          -0.00128
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "auditorium",
+      "properties": {
+        "kind": "building",
+        "en": "Auditorium",
+        "tr": "Konferans Salonu",
+        "abbreviation": "AUD"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -24.99891,
+              -0.0014
+            ],
+            [
+              -24.99773,
+              -0.0014
+            ],
+            [
+              -24.99773,
+              -0.0005400000000000001
+            ],
+            [
+              -24.99891,
+              -0.0005400000000000001
+            ],
+            [
+              -24.99891,
+              -0.0014
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "main-steps",
+      "properties": {
+        "kind": "entrance",
+        "building": "auditorium",
+        "en": "Main entrance",
+        "tr": "Ana giriş",
+        "access": "steps",
+        "lift": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -24.99832,
+          -0.00054
+        ]
+      }
+    }
+  ]
+}
